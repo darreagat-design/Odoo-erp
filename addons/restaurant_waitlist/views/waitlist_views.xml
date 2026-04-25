@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_restaurant_waitlist_list" model="ir.ui.view">
+        <field name="name">restaurant.waitlist.list</field>
+        <field name="model">restaurant.waitlist</field>
+        <field name="arch" type="xml">
+            <list
+                string="Waitlist Entries"
+                decoration-warning="state == 'waiting'"
+                decoration-success="state == 'seated'"
+                decoration-muted="state == 'cancelled'"
+            >
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="party_size"/>
+                <field name="table_id"/>
+                <field name="state" widget="badge"/>
+                <field name="create_date" string="Registration Date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_restaurant_waitlist_kanban" model="ir.ui.view">
+        <field name="name">restaurant.waitlist.kanban</field>
+        <field name="model">restaurant.waitlist</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="party_size"/>
+                <field name="table_id"/>
+                <field name="state"/>
+                <field name="note"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <strong class="fs-5">
+                                    <field name="name"/>
+                                </strong>
+                                <field name="state" widget="badge"/>
+                            </div>
+                            <div class="text-muted mb-1">
+                                <i class="fa fa-phone me-1" role="img" aria-label="Phone"/>
+                                <field name="phone"/>
+                            </div>
+                            <div class="mb-1">
+                                <span class="fw-semibold">Party Size:</span>
+                                <field name="party_size"/>
+                            </div>
+                            <div class="mb-1">
+                                <span class="fw-semibold">Table:</span>
+                                <field name="table_id"/>
+                            </div>
+                            <div class="mb-1">
+                                <span class="fw-semibold">Status:</span>
+                                <field name="state"/>
+                            </div>
+                            <div t-if="record.note.raw_value" class="text-muted mt-2">
+                                <field name="note"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_restaurant_waitlist_form" model="ir.ui.view">
+        <field name="name">restaurant.waitlist.form</field>
+        <field name="model">restaurant.waitlist</field>
+        <field name="arch" type="xml">
+            <form string="Waitlist Entry">
+                <header>
+                    <button
+                        name="action_mark_seated"
+                        type="object"
+                        string="Marcar como atendido"
+                        class="btn-primary"
+                        invisible="state != 'waiting'"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancelar"
+                        class="btn-secondary"
+                        invisible="state != 'waiting'"
+                    />
+                    <button
+                        name="action_mark_waiting"
+                        type="object"
+                        string="Volver a espera"
+                        class="btn-secondary"
+                        invisible="state == 'waiting'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,seated,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="party_size"/>
+                            <field name="table_id" domain="[('floor_id.name', '=', 'Main Floor')]"/>
+                        </group>
+                        <group>
+                            <field name="registration_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" placeholder="Additional details..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_restaurant_waitlist_search" model="ir.ui.view">
+        <field name="name">restaurant.waitlist.search</field>
+        <field name="model">restaurant.waitlist</field>
+        <field name="arch" type="xml">
+            <search string="Search Waitlist">
+                <field name="name"/>
+                <field name="phone"/>
+                <filter name="filter_waiting" string="Waiting" domain="[('state', '=', 'waiting')]"/>
+                <filter name="filter_seated" string="Seated" domain="[('state', '=', 'seated')]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="group_by_state" string="Group by Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_restaurant_waitlist" model="ir.actions.act_window">
+        <field name="name">Waitlist</field>
+        <field name="res_model">restaurant.waitlist</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_restaurant_waitlist_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first waitlist entry</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_restaurant_waitlist"
+        name="Lista de espera"
+        parent="point_of_sale.menu_point_root"
+        action="action_restaurant_waitlist"
+        sequence="60"
+    />
+</odoo>

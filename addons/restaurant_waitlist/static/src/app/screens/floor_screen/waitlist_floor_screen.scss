@@ -1,0 +1,64 @@
+.rw-floor-waitlist-panel {
+    top: 76px;
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.rw-floor-waitlist-panel__body {
+    height: calc(100% - 73px);
+    overflow-y: auto;
+}
+
+.rw-waitlist-card {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.rw-waitlist-form-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rw-waitlist-form-grid__full {
+    grid-column: 1 / -1;
+}
+
+.rw-table-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rw-table-button {
+    min-height: 60px;
+    text-align: left;
+}
+
+@media (max-width: 1200px) {
+    .rw-floor-waitlist-panel {
+        width: 320px;
+    }
+
+    .rw-waitlist-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .rw-floor-waitlist-panel {
+        position: static !important;
+        width: 100%;
+        max-height: 320px;
+        border-left: 0 !important;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .rw-floor-waitlist-panel__body {
+        height: auto;
+        max-height: 240px;
+    }
+}

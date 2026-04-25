@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_waitlist_assign_table_wizard_form" model="ir.ui.view">
+        <field name="name">restaurant.waitlist.assign.table.wizard.form</field>
+        <field name="model">restaurant.waitlist.assign.table.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asignar mesa">
+                <sheet>
+                    <group>
+                        <field name="waitlist_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="line_ids" nolabel="1">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="selected"/>
+                                <field name="table_name" string="Mesa"/>
+                                <field name="seats"/>
+                                <field name="shape"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group>
+                        <field
+                            name="table_id"
+                            domain="[('floor_id.name', '=', 'Main Floor')]"
+                            placeholder="O selecciona una mesa aqui"
+                        />
+                    </group>
+                    <div class="text-muted">
+                        Selecciona una mesa de Main Floor en la tabla. Si prefieres, tambien puedes usar el selector manual.
+                    </div>
+                </sheet>
+                <footer>
+                    <button
+                        name="action_assign_and_seat"
+                        type="object"
+                        string="Asignar y atender"
+                        class="btn-primary"
+                    />
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

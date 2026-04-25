@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="restaurant_waitlist.FloorScreenWaitlistPanel" t-inherit="pos_restaurant.FloorScreen" t-inherit-mode="extension">
+        <xpath expr="//div[@t-ref='floor-map-scroll']" position="after">
+            <aside t-if="!pos.isEditMode" class="rw-floor-waitlist-panel position-absolute bg-view border-start shadow-sm">
+                <div class="rw-floor-waitlist-panel__header d-flex justify-content-between align-items-center border-bottom px-3 py-2">
+                    <div>
+                        <div class="fw-bolder">Lista de espera</div>
+                        <div class="small text-muted">
+                            <t t-if="waitlistPanelEnabled">
+                                Asignacion rapida usando las mesas de <t t-esc="activeFloor and activeFloor.name"/>.
+                            </t>
+                            <t t-else="">
+                                Disponible solo cuando el floor activo es Main Floor.
+                            </t>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.loadWaitlistEntries()">
+                        Actualizar
+                    </button>
+                </div>
+
+                <div class="rw-floor-waitlist-panel__body p-3">
+                    <div class="rw-waitlist-create card mb-3">
+                        <div class="card-body">
+                            <div class="fw-bolder mb-2">Registrar en espera</div>
+                            <div class="rw-waitlist-form-grid">
+                                <div>
+                                    <label class="form-label small text-muted mb-1">Nombre</label>
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        t-model="waitlistState.form.name"
+                                        placeholder="Nombre del cliente"
+                                    />
+                                </div>
+                                <div>
+                                    <label class="form-label small text-muted mb-1">Telefono</label>
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        t-model="waitlistState.form.phone"
+                                        placeholder="Telefono"
+                                    />
+                                </div>
+                                <div>
+                                    <label class="form-label small text-muted mb-1">Personas</label>
+                                    <input
+                                        class="form-control"
+                                        type="number"
+                                        min="1"
+                                        t-model="waitlistState.form.party_size"
+                                    />
+                                </div>
+                                <div class="rw-waitlist-form-grid__full">
+                                    <label class="form-label small text-muted mb-1">Nota</label>
+                                    <textarea
+                                        class="form-control"
+                                        rows="2"
+                                        t-model="waitlistState.form.note"
+                                        placeholder="Ej. mesa cerca de ventana"
+                                    />
+                                </div>
+                            </div>
+                            <div class="d-grid mt-3">
+                                <button
+                                    class="btn btn-primary"
+                                    t-att-disabled="waitlistState.submitting"
+                                    t-on-click="() => this.createWaitlistEntry()"
+                                >
+                                    <t t-if="waitlistState.submitting">Registrando...</t>
+                                    <t t-else="">Agregar a lista de espera</t>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="waitlistState.loading" class="text-muted small mb-2">Cargando lista de espera...</div>
+                    <div t-if="!waitlistState.loading and !waitlistState.entries.length" class="text-muted">
+                        No hay clientes en espera.
+                    </div>
+
+                    <t t-foreach="waitlistState.entries" t-as="entry" t-key="entry.id">
+                        <div class="rw-waitlist-card card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <div>
+                                        <div class="fw-bolder" t-esc="entry.name"/>
+                                        <div class="small text-muted">
+                                            <t t-if="entry.phone">
+                                                <span t-esc="entry.phone"/>
+                                                <span class="mx-1">|</span>
+                                            </t>
+                                            <span><t t-esc="entry.party_size"/> personas</span>
+                                        </div>
+                                    </div>
+                                    <span class="badge text-bg-warning">Waiting</span>
+                                </div>
+
+                                <div t-if="entry.note" class="small text-muted mt-2" t-esc="entry.note"/>
+
+                                <div class="rw-waitlist-card__meta small text-muted mt-2">
+                                    Registro: <t t-esc="entry.create_date"/>
+                                </div>
+
+                                <div class="rw-table-grid mt-3">
+                                    <t t-if="waitlistPanelEnabled">
+                                        <t t-foreach="waitlistPanelTables" t-as="table" t-key="table.id">
+                                            <button
+                                                class="btn btn-outline-primary btn-sm rw-table-button"
+                                                t-on-click="() => this.assignWaitlistTable(entry.id, table.id)"
+                                            >
+                                                <span class="fw-bolder">Mesa <t t-esc="table.table_number"/></span>
+                                                <span class="small d-block"><t t-esc="table.seats"/> seats | <t t-esc="table.shape"/></span>
+                                            </button>
+                                        </t>
+                                    </t>
+                                    <div t-else="" class="text-muted small">
+                                        Cambia al floor <span class="fw-bolder">Main Floor</span> para asignar mesa desde aqui.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </aside>
+        </xpath>
+    </t>
+</templates>

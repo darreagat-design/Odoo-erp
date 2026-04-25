@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_restaurant_waitlist_user,access.restaurant.waitlist.user,model_restaurant_waitlist,base.group_user,1,1,1,1
+access_restaurant_waitlist_assign_table_wizard_user,access.restaurant.waitlist.assign.table.wizard.user,model_restaurant_waitlist_assign_table_wizard,base.group_user,1,1,1,1
+access_restaurant_waitlist_assign_table_wizard_line_user,access.restaurant.waitlist.assign.table.wizard.line.user,model_restaurant_waitlist_assign_table_wizard_line,base.group_user,1,1,1,1

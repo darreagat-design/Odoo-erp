@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Odoo generated / local runtime
+odoo-web-data/
+odoo-db-data/
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Frontend build caches
+node_modules/
+
+# Keep custom addons tracked, but ignore transient caches inside them
+addons/**/__pycache__/
+addons/**/*.py[cod]
